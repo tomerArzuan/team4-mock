@@ -31,6 +31,8 @@ const CampaignForm = () => {
     adHeadline: '',
     adDescription: '',
     callToAction: 'Learn More',
+    generatedTemplates: [],
+    selectedGeneratedTemplate: null,
     targetAudience: {
       ageRange: '25-54',
       interests: '',
@@ -67,6 +69,12 @@ const CampaignForm = () => {
   };
 
   const handleNext = () => {
+    // Validation for step 3: ensure user has selected a generated template
+    if (currentStep === 3 && !formData.selectedGeneratedTemplate) {
+      alert('Please generate AI templates and select one before proceeding.');
+      return;
+    }
+    
     if (currentStep < 4) {
       setCurrentStep(currentStep + 1);
     }
@@ -86,6 +94,127 @@ const CampaignForm = () => {
 
   const handleAISuggestion = (field, suggestion) => {
     handleInputChange(field, suggestion);
+  };
+
+  const generateAITemplates = () => {
+    // Simulate AI template generation based on user input
+    const { adHeadline, adDescription, callToAction, businessType } = formData;
+    
+    if (!adHeadline || !adDescription) {
+      return;
+    }
+
+    // Get business-specific images and styling
+    const getBusinessImages = (businessType) => {
+      const imageMap = {
+        restaurant: [
+          'https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?w=400&h=300&fit=crop',
+          'https://images.unsplash.com/photo-1565299624946-b28f40a0ca4b?w=400&h=300&fit=crop',
+          'https://images.unsplash.com/photo-1546793665-c74683f339c1?w=400&h=300&fit=crop',
+          'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=400&h=300&fit=crop',
+          'https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=400&h=300&fit=crop'
+        ],
+        retail: [
+          'https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=400&h=300&fit=crop',
+          'https://images.unsplash.com/photo-1560472354-b33ff0c44a43?w=400&h=300&fit=crop',
+          'https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?w=400&h=300&fit=crop',
+          'https://images.unsplash.com/photo-1472851294608-062f824d29cc?w=400&h=300&fit=crop',
+          'https://images.unsplash.com/photo-1503602642458-232111445657?w=400&h=300&fit=crop'
+        ],
+        fitness: [
+          'https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=400&h=300&fit=crop',
+          'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=400&h=300&fit=crop',
+          'https://images.unsplash.com/photo-1583500178690-5ea6aed3a0cd?w=400&h=300&fit=crop',
+          'https://images.unsplash.com/photo-1574680096145-d05b474e2155?w=400&h=300&fit=crop',
+          'https://images.unsplash.com/photo-1593079831268-3381b0db4a77?w=400&h=300&fit=crop'
+        ],
+        beauty: [
+          'https://images.unsplash.com/photo-1560066984-138dadb4c035?w=400&h=300&fit=crop',
+          'https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?w=400&h=300&fit=crop',
+          'https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?w=400&h=300&fit=crop',
+          'https://images.unsplash.com/photo-1516975080664-ed2fc6a32937?w=400&h=300&fit=crop',
+          'https://images.unsplash.com/photo-1581391528803-54be77ce23e3?w=400&h=300&fit=crop'
+        ],
+        service: [
+          'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=400&h=300&fit=crop',
+          'https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=400&h=300&fit=crop',
+          'https://images.unsplash.com/photo-1618477247222-acbdb0e159b3?w=400&h=300&fit=crop',
+          'https://images.unsplash.com/photo-1521791136064-7986c2920216?w=400&h=300&fit=crop',
+          'https://images.unsplash.com/photo-1585076641399-5c06d1b3365f?w=400&h=300&fit=crop'
+        ],
+        healthcare: [
+          'https://images.unsplash.com/photo-1576091160399-112ba8d25d1f?w=400&h=300&fit=crop',
+          'https://images.unsplash.com/photo-1559757148-5c350d0d3c56?w=400&h=300&fit=crop',
+          'https://images.unsplash.com/photo-1638202993928-7267aad84c31?w=400&h=300&fit=crop',
+          'https://images.unsplash.com/photo-1582750433449-648ed127bb54?w=400&h=300&fit=crop',
+          'https://images.unsplash.com/photo-1631815589968-fdb09a223b1e?w=400&h=300&fit=crop'
+        ]
+      };
+      return imageMap[businessType] || imageMap.service;
+    };
+
+    const businessImages = getBusinessImages(businessType);
+
+    // Simulate AI processing delay
+    const templates = [
+      {
+        id: 1,
+        headline: `${adHeadline} - Special Offer!`,
+        description: `${adDescription} Don't miss out on this limited-time deal.`,
+        cta: callToAction,
+        variant: "promotional",
+        image: businessImages[0],
+        backgroundColor: "bg-red-50",
+        accentColor: "text-red-600",
+        borderColor: "border-red-200"
+      },
+      {
+        id: 2,
+        headline: `Why Choose Us? ${adHeadline}`,
+        description: `Experience the difference with our service. ${adDescription}`,
+        cta: callToAction,
+        variant: "trust-building",
+        image: businessImages[1],
+        backgroundColor: "bg-blue-50",
+        accentColor: "text-blue-600",
+        borderColor: "border-blue-200"
+      },
+      {
+        id: 3,
+        headline: `${adHeadline} - Available Now`,
+        description: `Get started today! ${adDescription} Perfect for ${businessType === 'restaurant' ? 'food lovers' : businessType === 'fitness' ? 'fitness enthusiasts' : 'customers like you'}.`,
+        cta: callToAction,
+        variant: "urgency",
+        image: businessImages[2],
+        backgroundColor: "bg-orange-50",
+        accentColor: "text-orange-600",
+        borderColor: "border-orange-200"
+      },
+      {
+        id: 4,
+        headline: `Transform Your Experience: ${adHeadline}`,
+        description: `${adDescription} Join thousands of satisfied customers.`,
+        cta: callToAction,
+        variant: "transformation",
+        image: businessImages[3],
+        backgroundColor: "bg-purple-50",
+        accentColor: "text-purple-600",
+        borderColor: "border-purple-200"
+      },
+      {
+        id: 5,
+        headline: `${adHeadline} - Local Favorite`,
+        description: `Trusted by your community. ${adDescription} Come see why everyone is talking about us!`,
+        cta: callToAction,
+        variant: "social-proof",
+        image: businessImages[4],
+        backgroundColor: "bg-green-50",
+        accentColor: "text-green-600",
+        borderColor: "border-green-200"
+      }
+    ];
+
+    handleInputChange('generatedTemplates', templates);
   };
 
   const renderStepContent = () => {
@@ -297,126 +426,250 @@ const CampaignForm = () => {
         );
 
       case 3:
-        const selectedTemplate = creativeTemplates[formData.selectedTemplate];
         return (
-          <div className="space-y-6">
+          <div className="space-y-8">
+            {/* Section 1: User Input */}
             <div>
-              <h3 className="text-lg font-semibold mb-2">Create Your Ad</h3>
+              <h3 className="text-lg font-semibold mb-2">Create Your Ad - Step 1</h3>
               <p className="text-gray-600 mb-6">
-                Customize your ad copy using the {formData.selectedTemplate} template.
+                Enter your basic ad information. The AI will use this to generate 5 customized templates for you.
               </p>
 
-              <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-                {/* Form */}
-                <div className="space-y-4">
-                  <div>
-                    <div className="flex items-center justify-between mb-2">
-                      <label className="block text-sm font-medium text-gray-700">
-                        Headline (60 characters max)
-                      </label>
-                      <AIFieldHelper
-                        fieldName="adHeadline"
-                        fieldType="text"
-                        onSuggestion={(suggestion) => handleAISuggestion('adHeadline', suggestion)}
-                        currentValue={formData.adHeadline}
-                        businessContext={{ 
-                          businessType: formData.businessType,
-                          template: formData.selectedTemplate 
-                        }}
-                      />
-                    </div>
-                    <Input
-                      placeholder={selectedTemplate?.examples[0]?.headline || "Enter your headline"}
-                      value={formData.adHeadline}
-                      onChange={(e) => handleInputChange('adHeadline', e.target.value)}
-                      maxLength={60}
-                    />
-                    <div className="text-xs text-gray-500 mt-1">
-                      {formData.adHeadline.length}/60 characters
-                    </div>
-                  </div>
-
-                  <div>
-                    <div className="flex items-center justify-between mb-2">
-                      <label className="block text-sm font-medium text-gray-700">
-                        Description (150 characters max)
-                      </label>
-                      <AIFieldHelper
-                        fieldName="adDescription"
-                        fieldType="text"
-                        onSuggestion={(suggestion) => handleAISuggestion('adDescription', suggestion)}
-                        currentValue={formData.adDescription}
-                        businessContext={{ 
-                          businessType: formData.businessType,
-                          template: formData.selectedTemplate 
-                        }}
-                      />
-                    </div>
-                    <textarea
-                      rows={3}
-                      placeholder={selectedTemplate?.examples[0]?.description || "Describe your offer"}
-                      value={formData.adDescription}
-                      onChange={(e) => handleInputChange('adDescription', e.target.value)}
-                      maxLength={150}
-                      className="flex w-full rounded-md border border-gray-300 bg-white px-3 py-2 text-sm placeholder:text-gray-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2"
-                    />
-                    <div className="text-xs text-gray-500 mt-1">
-                      {formData.adDescription.length}/150 characters
-                    </div>
-                  </div>
-
-                  <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-2">
-                      Call to Action
+              <div className="space-y-4">
+                <div>
+                  <div className="flex items-center justify-between mb-2">
+                    <label className="block text-sm font-medium text-gray-700">
+                      Headline (60 characters max)
                     </label>
-                    <select
-                      value={formData.callToAction}
-                      onChange={(e) => handleInputChange('callToAction', e.target.value)}
-                      className="flex w-full rounded-md border border-gray-300 bg-white px-3 py-2 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2"
-                    >
-                      {ctaOptions.map(cta => (
-                        <option key={cta} value={cta}>{cta}</option>
-                      ))}
-                    </select>
+                    <AIFieldHelper
+                      fieldName="adHeadline"
+                      fieldType="text"
+                      onSuggestion={(suggestion) => handleAISuggestion('adHeadline', suggestion)}
+                      currentValue={formData.adHeadline}
+                      businessContext={{ 
+                        businessType: formData.businessType,
+                        template: formData.selectedTemplate 
+                      }}
+                    />
+                  </div>
+                  <Input
+                    placeholder="e.g., Fresh Organic Coffee Daily"
+                    value={formData.adHeadline}
+                    onChange={(e) => handleInputChange('adHeadline', e.target.value)}
+                    maxLength={60}
+                  />
+                  <div className="text-xs text-gray-500 mt-1">
+                    {formData.adHeadline.length}/60 characters
                   </div>
                 </div>
 
-                {/* Preview */}
                 <div>
-                  <h4 className="font-medium text-gray-900 mb-4">Ad Preview</h4>
-                  <div className="border rounded-lg p-4 bg-white shadow-sm">
-                    <div className="space-y-3">
-                      <div className="flex items-center space-x-2">
-                        <div className="w-8 h-8 bg-blue-600 rounded-full flex items-center justify-center">
-                          <Target className="h-4 w-4 text-white" />
-                        </div>
-                        <div>
-                          <div className="text-sm font-medium">Your Business</div>
-                          <div className="text-xs text-gray-500">Sponsored</div>
-                        </div>
-                      </div>
-                      
-                      <div className="bg-gray-100 h-32 rounded flex items-center justify-center">
-                        <div className="text-gray-400 text-sm">Ad Image Placeholder</div>
-                      </div>
-
-                      <div>
-                        <h5 className="font-semibold text-gray-900">
-                          {formData.adHeadline || 'Your headline will appear here'}
-                        </h5>
-                        <p className="text-sm text-gray-600 mt-1">
-                          {formData.adDescription || 'Your description will appear here'}
-                        </p>
-                      </div>
-
-                      <Button className="w-full">
-                        {formData.callToAction}
-                      </Button>
-                    </div>
+                  <div className="flex items-center justify-between mb-2">
+                    <label className="block text-sm font-medium text-gray-700">
+                      Description (150 characters max)
+                    </label>
+                    <AIFieldHelper
+                      fieldName="adDescription"
+                      fieldType="text"
+                      onSuggestion={(suggestion) => handleAISuggestion('adDescription', suggestion)}
+                      currentValue={formData.adDescription}
+                      businessContext={{ 
+                        businessType: formData.businessType,
+                        template: formData.selectedTemplate 
+                      }}
+                    />
                   </div>
+                  <textarea
+                    rows={3}
+                    placeholder="e.g., Start your morning right with our premium blend coffee made from locally sourced beans"
+                    value={formData.adDescription}
+                    onChange={(e) => handleInputChange('adDescription', e.target.value)}
+                    maxLength={150}
+                    className="flex w-full rounded-md border border-gray-300 bg-white px-3 py-2 text-sm placeholder:text-gray-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2"
+                  />
+                  <div className="text-xs text-gray-500 mt-1">
+                    {formData.adDescription.length}/150 characters
+                  </div>
+                </div>
+
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-2">
+                    Call to Action
+                  </label>
+                  <select
+                    value={formData.callToAction}
+                    onChange={(e) => handleInputChange('callToAction', e.target.value)}
+                    className="flex w-full rounded-md border border-gray-300 bg-white px-3 py-2 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2"
+                  >
+                    {ctaOptions.map(cta => (
+                      <option key={cta} value={cta}>{cta}</option>
+                    ))}
+                  </select>
+                </div>
+
+                <div className="pt-4">
+                  <Button 
+                    onClick={generateAITemplates}
+                    disabled={!formData.adHeadline || !formData.adDescription}
+                    className="bg-purple-600 hover:bg-purple-700"
+                  >
+                    <Sparkles className="h-4 w-4 mr-2" />
+                    Generate AI Templates
+                  </Button>
                 </div>
               </div>
             </div>
+
+            {/* Section 2: AI Generated Templates */}
+            {formData.generatedTemplates.length > 0 && (
+              <div className="border-t pt-8">
+                <h3 className="text-lg font-semibold mb-2">Create Your Ad - Step 2</h3>
+                <p className="text-gray-600 mb-6">
+                  Choose one of these AI-generated templates. Each offers a different marketing approach.
+                </p>
+
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                  {formData.generatedTemplates.map((template) => (
+                    <div
+                      key={template.id}
+                      onClick={() => handleInputChange('selectedGeneratedTemplate', template.id)}
+                      className={`cursor-pointer rounded-xl border-2 overflow-hidden transition-all duration-200 ${
+                        formData.selectedGeneratedTemplate === template.id
+                          ? 'border-blue-500 shadow-lg scale-[1.02]'
+                          : `${template.borderColor} hover:shadow-md hover:scale-[1.01]`
+                      }`}
+                    >
+                      {/* Template Image */}
+                      <div className="relative h-48 overflow-hidden">
+                        <img 
+                          src={template.image} 
+                          alt={template.variant}
+                          className="w-full h-full object-cover"
+                        />
+                        <div className="absolute top-3 left-3">
+                          <span className={`text-xs px-3 py-1 rounded-full font-medium capitalize bg-white/90 backdrop-blur-sm ${template.accentColor}`}>
+                            {template.variant.replace('-', ' ')}
+                          </span>
+                        </div>
+                        {formData.selectedGeneratedTemplate === template.id && (
+                          <div className="absolute top-3 right-3 w-6 h-6 bg-blue-500 rounded-full flex items-center justify-center">
+                            <div className="w-2 h-2 bg-white rounded-full"></div>
+                          </div>
+                        )}
+                      </div>
+
+                      {/* Template Content */}
+                      <div className={`p-4 ${template.backgroundColor}`}>
+                        <h4 className="font-semibold text-gray-900 mb-2 line-clamp-2">{template.headline}</h4>
+                        <p className="text-gray-600 text-sm mb-4 line-clamp-3">{template.description}</p>
+                        
+                        <div className="flex justify-between items-center">
+                          <Button size="sm" variant="outline" className={`${template.accentColor} border-current hover:bg-current hover:text-white`}>
+                            {template.cta}
+                          </Button>
+                          <div className="text-xs text-gray-500">
+                            {template.headline.length}/60 • {template.description.length}/150
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+
+                {/* Selected Template Preview */}
+                {formData.selectedGeneratedTemplate && (
+                  <div className="mt-8 border-t pt-6">
+                    <h4 className="font-medium text-gray-900 mb-4">Final Ad Preview</h4>
+                    <p className="text-sm text-gray-600 mb-4">This is how your ad will appear to customers:</p>
+                    
+                    <div className="max-w-sm mx-auto">
+                      {(() => {
+                        const selectedTemplate = formData.generatedTemplates.find(t => t.id === formData.selectedGeneratedTemplate);
+                        return (
+                          <div className="bg-white border border-gray-200 rounded-xl shadow-lg overflow-hidden">
+                            {/* Ad Header */}
+                            <div className="flex items-center space-x-3 p-4 bg-gray-50">
+                              <div className="w-10 h-10 bg-gradient-to-br from-blue-500 to-purple-600 rounded-full flex items-center justify-center">
+                                <Target className="h-5 w-5 text-white" />
+                              </div>
+                              <div className="flex-1">
+                                <div className="text-sm font-medium text-gray-900">
+                                  {formData.businessType ? 
+                                    formData.businessType.charAt(0).toUpperCase() + formData.businessType.slice(1) : 
+                                    'Your Business'
+                                  }
+                                </div>
+                                <div className="text-xs text-gray-500 flex items-center">
+                                  <span>Sponsored</span>
+                                  <span className="ml-2 w-1 h-1 bg-gray-300 rounded-full"></span>
+                                  <span className="ml-2">{formData.location || 'Your Location'}</span>
+                                </div>
+                              </div>
+                              <div className="text-gray-400">
+                                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 5v.01M12 12v.01M12 19v.01M12 6a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2z" />
+                                </svg>
+                              </div>
+                            </div>
+                            
+                            {/* Ad Image */}
+                            <div className="relative">
+                              <img 
+                                src={selectedTemplate?.image} 
+                                alt="Ad visual"
+                                className="w-full h-56 object-cover"
+                              />
+                              <div className="absolute top-3 right-3">
+                                <span className={`text-xs px-2 py-1 rounded-full font-medium capitalize bg-white/90 backdrop-blur-sm ${selectedTemplate?.accentColor}`}>
+                                  {selectedTemplate?.variant.replace('-', ' ')}
+                                </span>
+                              </div>
+                            </div>
+
+                            {/* Ad Content */}
+                            <div className="p-4">
+                              <h5 className="font-bold text-gray-900 text-lg mb-2 leading-tight">
+                                {selectedTemplate?.headline}
+                              </h5>
+                              <p className="text-gray-600 text-sm mb-4 leading-relaxed">
+                                {selectedTemplate?.description}
+                              </p>
+                              
+                              <div className="flex items-center justify-between mb-4">
+                                <div className="flex items-center space-x-4 text-xs text-gray-500">
+                                  <div className="flex items-center">
+                                    <svg className="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+                                    </svg>
+                                    <span>24</span>
+                                  </div>
+                                  <div className="flex items-center">
+                                    <svg className="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+                                    </svg>
+                                    <span>5</span>
+                                  </div>
+                                  <div className="flex items-center">
+                                    <svg className="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.367 2.684 3 3 0 00-5.367-2.684z" />
+                                    </svg>
+                                    <span>Share</span>
+                                  </div>
+                                </div>
+                              </div>
+
+                              <Button className={`w-full font-semibold ${selectedTemplate?.accentColor.replace('text-', 'bg-').replace('-600', '-500')} hover:${selectedTemplate?.accentColor.replace('text-', 'bg-').replace('-600', '-600')} text-white border-0`}>
+                                {selectedTemplate?.cta}
+                              </Button>
+                            </div>
+                          </div>
+                        );
+                      })()}
+                    </div>
+                  </div>
+                )}
+              </div>
+            )}
           </div>
         );
 
