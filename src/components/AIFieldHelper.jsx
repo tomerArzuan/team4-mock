@@ -250,8 +250,15 @@ const AIFieldHelper = ({ fieldName, fieldType, onSuggestion, currentValue, busin
 
       {/* AI Helper Popup */}
       {isOpen && (
-        <div className="absolute top-8 left-0 z-50">
-          <Card className="w-80 shadow-xl border-blue-200">
+        <>
+          {/* Backdrop */}
+          <div 
+            className="fixed inset-0 bg-black/10 z-[9998]"
+            onClick={() => setIsOpen(false)}
+          />
+          {/* Popup */}
+          <div className="fixed top-16 left-1/2 transform -translate-x-1/2 z-[9999] max-w-[calc(100vw-2rem)]">
+            <Card className="w-80 max-w-full shadow-xl border-blue-200">
             <CardContent className="p-4">
               {/* Header */}
               <div className="flex items-center justify-between mb-3">
@@ -371,7 +378,8 @@ const AIFieldHelper = ({ fieldName, fieldType, onSuggestion, currentValue, busin
               )}
             </CardContent>
           </Card>
-        </div>
+          </div>
+        </>
       )}
     </div>
   );
